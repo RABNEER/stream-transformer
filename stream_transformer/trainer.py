@@ -9,7 +9,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from typing import Callable, Dict, Any, List
+from typing import Callable, Dict, Any, List, Optional
 
 class StreamTrainer:
     """

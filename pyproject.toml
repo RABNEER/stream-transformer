@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stream-transformer"
-version = "0.1.0"
-description = "Depth-Invariant Layer-Streaming Engine for Lossless Full-Precision LLM Inference and Training with O(1) Memory."
+version = "0.2.0"
+description = "Depth-Invariant Layer-Streaming Engine with CUDA Double-Buffering & Streaming KV-Cache for PyTorch."
 readme = "README.md"
 authors = [
   { name = "Ranveer Kumar", email = "ranveer@streamtransformer.ai" },
 ]
 license = { text = "MIT" }
-keywords = ["transformer", "layer-streaming", "llm", "pytorch", "vram-optimization", "lossless-fp32", "deep-learning"]
+keywords = ["transformer", "layer-streaming", "llm", "pytorch", "vram-optimization", "lossless-fp32", "deep-learning", "kv-cache", "cuda-streams"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
