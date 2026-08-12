@@ -31,6 +31,9 @@ dependencies = [
     "tqdm>=4.60.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["stream_transformer*"]
+
 [project.urls]
 Homepage = "https://github.com/RABNEER/stream-transformer"
 Repository = "https://github.com/RABNEER/stream-transformer"
