@@ -34,8 +34,13 @@ dependencies = [
 [tool.setuptools.packages.find]
 include = ["stream_transformer*"]
 
+[project.scripts]
+stream = "stream_transformer.cli:main"
+stream-transformer = "stream_transformer.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/RABNEER/stream-transformer"
 Repository = "https://github.com/RABNEER/stream-transformer"
 "Bug Tracker" = "https://github.com/RABNEER/stream-transformer/issues"
 Paper = "https://github.com/RABNEER/LightLLM/blob/main/paper/lightllm_paper.pdf"
+
