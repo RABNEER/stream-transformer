@@ -11,7 +11,7 @@ from stream_transformer.kv_cache import StreamKVCache
 from stream_transformer.utils import MemoryProfiler
 from stream_transformer.models import LlamaDecoderBlock, RMSNorm, LlamaAttention, LlamaMLP
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 __author__ = "Ranveer Kumar"
 
 __all__ = [

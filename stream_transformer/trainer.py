@@ -105,7 +105,9 @@ class StreamTrainer:
         # 2. Forward Streaming Pass with CPU Boundary Stashing
         for l in range(self.num_layers):
             cpu_stashes.append(curr_h.detach().cpu())
-            shard_path = os.path.join(self.shard_dir, f"train_layer_{l}.pt")
+            shard_path = os.path.join(self.shard_dir, f"layer_{l}.pt")
+            if not os.path.exists(shard_path):
+                shard_path = os.path.join(self.shard_dir, f"train_layer_{l}.pt")
             state = torch.load(shard_path, map_location=self.device, weights_only=False)
             
             block = self.layer_constructor().to(self.device)
@@ -134,7 +136,9 @@ class StreamTrainer:
 
         # 4. Reverse Backward Pass with On-the-Fly Recomputation
         for l in reversed(range(self.num_layers)):
-            shard_path = os.path.join(self.shard_dir, f"train_layer_{l}.pt")
+            shard_path = os.path.join(self.shard_dir, f"layer_{l}.pt")
+            if not os.path.exists(shard_path):
+                shard_path = os.path.join(self.shard_dir, f"train_layer_{l}.pt")
             state = torch.load(shard_path, map_location=self.device, weights_only=False)
             
             block = self.layer_constructor().to(self.device)

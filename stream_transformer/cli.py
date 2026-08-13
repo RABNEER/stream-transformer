@@ -18,15 +18,15 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 TEMPLATES = {
     "config.json": json.dumps({
-        "model_type": "llama-3-8b",
+        "model_type": "llama-3-mini",
         "vocab_size": 32000,
-        "dim": 4096,
-        "n_layers": 32,
-        "n_heads": 32,
-        "n_kv_heads": 8,
-        "head_dim": 128,
-        "intermediate_size": 14336,
-        "max_seq_len": 4096,
+        "dim": 512,
+        "n_layers": 4,
+        "n_heads": 8,
+        "n_kv_heads": 2,
+        "head_dim": 64,
+        "intermediate_size": 1408,
+        "max_seq_len": 2048,
         "device": "cuda"
     }, indent=4),
 
