@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ StreamTransformer (STR) v0.2
+# ⚡ StreamTransformer (STR) v0.1.0
 
 ### *Universal Depth-Invariant Layer-Streaming Engine with CUDA Double-Buffering & Streaming KV-Cache*
 
@@ -15,7 +15,7 @@
 </p>
 
 ```bash
-pip install --upgrade stream-transformer
+pip install stream-transformer
 ```
 
 ---
@@ -26,7 +26,7 @@ pip install --upgrade stream-transformer
 
 Standard foundation model execution requires all transformer parameters, activations, and KV states to reside simultaneously in high-bandwidth GPU memory (HBM). When running on consumer GPUs (4GB–8GB VRAM), developers are forced into **lossy 4-bit quantization (INT4/GGUF/AWQ)**, corrupting multi-step reasoning, mathematical logic, and coding precision.
 
-**StreamTransformer v0.2** solves this with three core systems engineering innovations:
+**StreamTransformer v0.1.0** solves this with three core systems engineering innovations:
 
 1. **$\mathcal{O}(1)$ Depth-Invariant Memory:** Only **one active layer** occupies GPU memory at any given millisecond.
 2. **CUDA Streams Double-Buffering:** Overlaps GPU tensor core compute on `Layer i` with non-blocking PCIe DMA prefetching of `Layer i+1` into page-locked host RAM.
@@ -39,7 +39,7 @@ Standard foundation model execution requires all transformer parameters, activat
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   STREAMTRANSFORMER v0.2 RUNTIME PIPELINE                              │
+│                   STREAMTRANSFORMER v0.1.0 RUNTIME PIPELINE                            │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                        │
 │   Input Tokens ──→ [ Token Embeddings (Resident) ] ──→ h₀                              │
